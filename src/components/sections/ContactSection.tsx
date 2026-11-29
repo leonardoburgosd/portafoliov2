@@ -1,34 +1,34 @@
 import { useState } from 'react';
-import { EmailSend } from './email';
+import { sendEmail } from '../../lib/email';
 
 interface ContactSectionProps {
     isDarkMode: boolean;
 }
 
 export const ContactSection = ({ isDarkMode }: ContactSectionProps) => {
-    const [datosEnvio, setDatosEnvio] = useState({
+    const [form, setForm] = useState({
         email: '',
-        descripcion: ''
+        message: '',
     });
+    const [isSending, setIsSending] = useState(false);
 
-    const enviar = async () => {
-        const email = new EmailSend();
-        if (datosEnvio.descripcion !== "" && datosEnvio.email !== "") {
-            email.description = datosEnvio.descripcion;
-            email.subject = datosEnvio.email + ': te envió un mensaje';
+    const handleSubmit = async () => {
+        if (!form.email || !form.message) return;
 
-            try {
-                await fetch('https://sendmail-api-lcbc.onrender.com/send', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(email)
-                });
-                setDatosEnvio({ email: '', descripcion: '' });
-                alert('Mensaje enviado correctamente');
-            } catch (error) {
-                console.error('Error sending email:', error);
-                alert('Error al enviar el mensaje');
-            }
+        setIsSending(true);
+
+        try {
+            await sendEmail({
+                subject: `${form.email}: te envió un mensaje`,
+                description: form.message,
+            });
+            setForm({ email: '', message: '' });
+            alert('Mensaje enviado correctamente');
+        } catch (error) {
+            console.error('Error sending email:', error);
+            alert('Error al enviar el mensaje');
+        } finally {
+            setIsSending(false);
         }
     };
 
@@ -92,14 +92,20 @@ export const ContactSection = ({ isDarkMode }: ContactSectionProps) => {
                 <h3 className={`text-xl font-extrabold tracking-[4px] mb-10 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
                     FORMULARIO DE CONTACTO
                 </h3>
-                <div className="space-y-8">
+                <form
+                    className="space-y-8"
+                    onSubmit={(event) => {
+                        event.preventDefault();
+                        void handleSubmit();
+                    }}
+                >
                     <div>
                         <input
                             type="email"
                             placeholder="Correo"
                             required
-                            value={datosEnvio.email}
-                            onChange={(e) => setDatosEnvio({ ...datosEnvio, email: e.target.value })}
+                            value={form.email}
+                            onChange={(event) => setForm({ ...form, email: event.target.value })}
                             className={`w-full pb-3 bg-transparent border-b outline-none text-sm ${
                                 isDarkMode
                                     ? 'border-white/10 text-white placeholder-[#555] focus:border-white/40'
@@ -111,8 +117,8 @@ export const ContactSection = ({ isDarkMode }: ContactSectionProps) => {
                         <textarea
                             placeholder="Mensaje"
                             required
-                            value={datosEnvio.descripcion}
-                            onChange={(e) => setDatosEnvio({ ...datosEnvio, descripcion: e.target.value })}
+                            value={form.message}
+                            onChange={(event) => setForm({ ...form, message: event.target.value })}
                             className={`w-full pb-3 bg-transparent border-b outline-none text-sm resize-none overflow-hidden ${
                                 isDarkMode
                                     ? 'border-white/10 text-white placeholder-[#555] focus:border-white/40'
@@ -122,16 +128,17 @@ export const ContactSection = ({ isDarkMode }: ContactSectionProps) => {
                         />
                     </div>
                     <button
-                        onClick={enviar}
-                        className={`mt-4 w-full text-[0.65rem] font-semibold tracking-[3px] py-4 rounded-[3px] transition-all duration-300 cursor-pointer ${
+                        type="submit"
+                        disabled={isSending}
+                        className={`mt-4 w-full text-[0.65rem] font-semibold tracking-[3px] py-4 rounded-[3px] transition-all duration-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
                             isDarkMode
                                 ? 'text-white border border-white/15 hover:bg-white hover:text-[#0a0a0a]'
                                 : 'text-gray-900 border border-gray-300 hover:bg-gray-900 hover:text-white'
                         }`}
                     >
-                        ENVIAR MENSAJE
+                        {isSending ? 'ENVIANDO...' : 'ENVIAR MENSAJE'}
                     </button>
-                </div>
+                </form>
             </div>
         </section>
     );

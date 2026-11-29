@@ -1,30 +1,26 @@
 import { useState } from "react";
-import "./App.css";
 
-import { Navbar } from "./components/Navbar";
-import { HeroSection } from "./components/HeroSection";
-import { ExperienceSection } from "./components/ExperienceSection";
-import { PortfolioSection } from "./components/PortfolioSection";
-import { ProjectModal } from "./components/ProjectModal";
-import { ContactSection } from "./components/ContactSection";
-import { Footer } from "./components/Footer";
-import { SocialSidebar } from "./components/SocialSidebar";
-import { ScrollIndicator } from "./components/ScrollIndicator";
+import { Navbar } from "./components/layout/Navbar";
+import { Footer } from "./components/layout/Footer";
+import { SocialSidebar } from "./components/layout/SocialSidebar";
+import { ScrollIndicator } from "./components/layout/ScrollIndicator";
+import { HeroSection } from "./components/sections/HeroSection";
+import { PortfolioSection } from "./components/sections/PortfolioSection";
+import { ExperienceSection } from "./components/sections/ExperienceSection";
+import { ContactSection } from "./components/sections/ContactSection";
+import { ProjectModal } from "./components/portfolio/ProjectModal";
 
 import { projects } from "./data/projects";
-import { Project } from "./components/project";
+import { useTheme } from "./hooks/useTheme";
+import type { Project } from "./types/project";
 
 function App() {
-  const [isDarkMode, setIsDarkMode] = useState(true);
+  const { isDarkMode, toggleTheme } = useTheme();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const scrollToSection = (sectionId: string) => {
     document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const toggleTheme = () => {
-    setIsDarkMode(!isDarkMode);
   };
 
   const handleProjectClick = (project: Project) => {

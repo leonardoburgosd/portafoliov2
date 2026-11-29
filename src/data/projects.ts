@@ -1,4 +1,4 @@
-import { Project } from "../components/project";
+import type { Project } from "../types/project";
 
 export const projects: Project[] = [
     {
@@ -26,13 +26,6 @@ export const projects: Project[] = [
             "Gestión de camiones",
             "Gestión de jabas",
             "Gestión de usuarios"
-        ],
-        technologies: [
-            "React",
-            "Tailwind CSS",
-            "PostgreSQL",
-            "NestJS",
-            "AI",
         ],
         projectUrl: "#", // Placeholder
         gallery: [
@@ -121,12 +114,6 @@ export const projects: Project[] = [
             "Descarga de reporte en hoja de calculo",
             "Gestión de usuarios con permisos y funcionalidades",
         ],
-        technologies: [
-            "React",
-            "Tailwind CSS",
-            "Firebase",
-            "AI"
-        ],
         projectUrl: "#", // Placeholder
         gallery: [
             {
@@ -161,10 +148,6 @@ export const projects: Project[] = [
             "Impresión térmica por bluetooth",
             "Desarga de reporte",
             "Sincronización de datos con Firebase",
-        ],
-        technologies: [
-            "FlutterFlow",
-            "Firebase",
         ],
         gallery: [
             {
