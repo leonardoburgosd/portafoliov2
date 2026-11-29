@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 import type { Project } from '../../types/project';
 
 interface ProjectModalProps {
@@ -36,6 +36,9 @@ export const ProjectModal = ({ isOpen, onClose, project }: ProjectModalProps) =>
 
     const gallery = project.gallery || [];
     const hasGallery = gallery.length > 0;
+    const projectUrl = project.projectUrl?.trim();
+    const hasProjectUrl = Boolean(projectUrl && projectUrl !== '#');
+    const showProjectLink = Boolean(project.isModal && hasProjectUrl && hasGallery);
 
     const nextImage = () => {
         if (!hasGallery) return;
@@ -74,8 +77,20 @@ export const ProjectModal = ({ isOpen, onClose, project }: ProjectModalProps) =>
                 </button>
 
                 {/* Title */}
-                <h3 className="text-xl md:text-2xl font-bold tracking-[4px] text-white mb-5">
-                    {project.title.toUpperCase()}
+                <h3 className="flex items-center gap-2 text-xl md:text-2xl font-bold tracking-[4px] text-white mb-5">
+                    <span>{project.title.toUpperCase()}</span>
+                    {showProjectLink && projectUrl && (
+                        <a
+                            href={projectUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Abrir ${project.title} en una nueva pestaña`}
+                            title="Abrir proyecto en una nueva pestaña"
+                            className="inline-flex items-center justify-center w-7 h-7 rounded-full text-[#777] hover:text-white hover:bg-white/[0.08] transition-all"
+                        >
+                            <ExternalLink size={18} />
+                        </a>
+                    )}
                 </h3>
 
                 {/* Carousel */}

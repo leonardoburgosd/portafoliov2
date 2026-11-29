@@ -9,7 +9,12 @@ interface ProjectCardProps {
 
 export const ProjectCard = ({ project, isDarkMode, onProjectClick }: ProjectCardProps) => (
     <>
-        <ProjectImage src={project.imageUrl} alt={project.title} isDarkMode={isDarkMode} />
+        <ProjectImage
+            src={project.imageUrl}
+            alt={project.title}
+            isDarkMode={isDarkMode}
+            madeWithAI={project.madeWithAI}
+        />
 
         <div>
             <h3 className={`text-sm font-bold tracking-[3px] mb-1 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>

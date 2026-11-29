@@ -9,6 +9,7 @@ export interface Project {
   description: string;
   tech: string[];
   isModal?: boolean;
+  madeWithAI?: boolean;
   fullDescription?: string;
   features?: string[];
   imageUrl: string;
