@@ -2,6 +2,217 @@ import type { Project } from "../types/project";
 
 export const projects: Project[] = [
   {
+    title: "Visual Code Sharp",
+    imageUrl:
+      "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/VisualCodeSharp.png",
+    description: "IDE ligero para C# y .NET escrito en Rust",
+    tech: ["Rust", "egui", "C#", ".NET", "Roslyn", "tree-sitter"],
+    isModal: true,
+    madeWithAI: true,
+    fullDescription:
+      "IDE ligero para C# y .NET escrito en Rust con egui y potenciado por Roslyn, con explorador de soluciones, IntelliSense, depuración DAP, Git, NuGet y chat con IA.",
+    features: [
+      "IDE ligero para C# y .NET en Rust + egui con IntelliSense, diagnósticos y navegación Roslyn",
+      "Explorador de soluciones, resaltado tree-sitter, buscador y reemplazo en toda la solución",
+      "Compilación, ejecución y publicación .NET, con depuración DAP, puntos de interrupción y Hot Reload",
+      "NuGet con auditoría de vulnerabilidades, Git, chat con IA, temas claro/oscuro y actualizaciones Windows/Linux",
+    ],
+    projectUrl:
+      "https://github.com/leonardoburgosd/VisualCodeSharp/releases/tag/v0.27.0",
+    gallery: [
+      {
+        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/VisualCodeSharp-Inicio.png",
+        title: "Inicio",
+        description:
+          "Ventana de inicio con soluciones recientes y acciones para crear o abrir proyectos",
+      },
+      {
+        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/VisualCodeSharp-Editor.png",
+        title: "Editor",
+        description:
+          "IDE con explorador de soluciones, CodeLens de referencias, auditoría NuGet y diagnóstico de Roslyn",
+      },
+      {
+        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/VisualCodeSharp-IntelliSense.png",
+        title: "IntelliSense",
+        description:
+          "Autocompletado IntelliSense de Roslyn con sugerencias contextuales",
+      },
+      {
+        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/VisualCodeSharp-ChatIA.png",
+        title: "Chat con IA",
+        description:
+          "Chat con IA integrado con contexto, configuración y propuestas de edición",
+      },
+      {
+        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/VisualCodeSharp-Buscar.png",
+        title: "Buscar en la solución",
+        description:
+          "Buscador y reemplazo en toda la solución con resultados agrupados por archivo",
+      },
+      {
+        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/VisualCodeSharp-NuGet.png",
+        title: "NuGet",
+        description:
+          "Administrador de paquetes NuGet con auditoría de vulnerabilidades y actualizaciones",
+      },
+    ],
+  },
+  {
+    title: "HttpMotion",
+    imageUrl:
+      "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/HttpMotion.png",
+    description:
+      "Cliente HTTP de escritorio ligero para probar endpoints",
+    tech: ["Electron", "React", "TypeScript", "Express", "Rush"],
+    isModal: true,
+    madeWithAI: true,
+    fullDescription:
+      "Cliente HTTP de escritorio estilo Postman construido con Electron, React y Express. Usa un proxy local para evitar problemas de CORS y permite guardar colecciones, historial y variables, además de detectar endpoints automáticamente en proyectos locales.",
+    features: [
+      "Cliente HTTP con métodos GET, POST, PUT, PATCH, DELETE, HEAD y OPTIONS, params, headers, body y auth",
+      "Proxy local sin CORS, con colecciones, historial de 50 solicitudes y variables reutilizables",
+      "Detección automática de endpoints y stacks en proyectos C#, TS/JS, Python, Java, Go, PHP, Ruby, Rust y Elixir",
+      "Configuración de IA con Claude, OpenAI y OmniRoute, reporte de fallos en GitHub y actualizaciones con instaladores Windows/Linux",
+    ],
+    projectUrl:
+      "https://github.com/leonardoburgosd/httpmotion/releases/tag/v0.7.4",
+    gallery: [
+      {
+        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/HttpMotion-IA.png",
+        title: "Configuración de IA",
+        description:
+          "Configuración de Claude, OpenAI u OmniRoute con prueba de conexión",
+      },
+      {
+        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/HttpMotion-Endpoints.png",
+        title: "Endpoints detectados",
+        description:
+          "Lista de endpoints extraídos automáticamente de un proyecto backend con 107 rutas",
+      },
+      {
+        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/HttpMotion-Proyectos.png",
+        title: "Proyectos",
+        description:
+          "Vista principal con los proyectos añadidos, su stack detectado y cantidad de endpoints",
+      },
+      {
+        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/HttpMotion-Editor.png",
+        title: "Editor",
+        description:
+          "Petición GET a la API de GitHub con respuesta 200 OK, tiempo y tamaño",
+      },
+    ],
+  },
+  {
+    title: "AliceQL",
+    imageUrl:
+      "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/aliceQL.png",
+    description: "Cliente gráfico para bases de datos de escritorio.",
+    tech: [
+      "React",
+      "TypeScript",
+      "Rust",
+      "Tauri",
+      "Tailwind CSS",
+      "Zustand",
+      "Monaco Editor",
+      "PostgreSQL",
+      "SQL Server",
+    ],
+    isModal: true,
+    madeWithAI: true,
+    fullDescription:
+      "Estudio de bases de datos de escritorio construido con Rust, Tauri y React, con soporte para PostgreSQL y SQL Server, editor SQL con IntelliSense, diagramas entidad-relación y asistente de consultas con IA.",
+    features: [
+      "Conexiones a PostgreSQL y SQL Server con prueba de conexión y guardado local",
+      "Explorador de esquemas con tablas, vistas, columnas y procedimientos almacenados",
+      "Editor SQL con IntelliSense, pestañas, ejecución parcial y exportación a CSV y JSON",
+      "Diagramas ER interactivos, vistas de datos y asistente de IA con Claude, OpenAI y OmniRoute",
+    ],
+    projectUrl: "https://github.com/leonardoburgosd/aliceql",
+    gallery: [
+      {
+        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/aliceql1.png",
+        title: "Conexiones guardadas",
+        description:
+          "Lista de conexiones a PostgreSQL y SQL Server con opciones para conectar, editar y eliminar",
+      },
+      {
+        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/aliceql2.png",
+        title: "Nueva conexión",
+        description:
+          "Formulario para registrar una conexión con prueba de conexión y detección de la versión del motor",
+      },
+      {
+        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/aliceql3.png",
+        title: "Configuración de IA",
+        description:
+          "Configuración del proveedor, modelo y clave de API para el asistente de consultas",
+      },
+      {
+        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/aliceql4.png",
+        title: "Editor SQL",
+        description:
+          "Pestaña de consulta con resaltado de sintaxis, autocompletado y explorador de esquemas",
+      },
+      {
+        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/aliceql5.png",
+        title: "Ejecución de consultas",
+        description:
+          "Resultados de la consulta en una grilla con filas, tiempo de ejecución y métricas",
+      },
+      {
+        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/aliceql6.png",
+        title: "Resultados lado a lado",
+        description:
+          "Dos consultas ejecutadas en paralelo con paneles de resultados que se pueden acomodar lado a lado",
+      },
+      {
+        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/aliceql7.png",
+        title: "Comparación de resultados",
+        description:
+          "Tablas de resultados de ambas consultas visibles al mismo tiempo para comparar datos",
+      },
+      {
+        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/aliceql8.png",
+        title: "Vista de datos de tabla",
+        description:
+          "Vista completa de una tabla con paginación, tipos de datos y edición de celdas",
+      },
+      {
+        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/aliceql9.png",
+        title: "Estructura de tabla",
+        description:
+          "Vista de campos y columnas con tipos, valores por defecto, nulabilidad y llave primaria",
+      },
+      {
+        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/aliceql10.png",
+        title: "Diagrama ERD",
+        description:
+          "Diagrama entidad-relación interactivo con tablas, campos y relaciones",
+      },
+      {
+        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/aliceql11.png",
+        title: "Relaciones resaltadas",
+        description:
+          "Dos tablas relacionadas resaltadas en el diagrama para visualizar su relación",
+      },
+      {
+        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/aliceql12.png",
+        title: "Consulta con IA",
+        description:
+          "Generación de una consulta SQL a partir de una descripción en lenguaje natural",
+      },
+      {
+        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/aliceql13.png",
+        title: "Barra lateral colapsada",
+        description:
+          "Menú lateral de tablas oculto para ampliar el área de trabajo del editor",
+      },
+    ],
+  },
+  {
     title: "Avitrax",
     imageUrl:
       "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/preview/avitrax.webp",
@@ -240,216 +451,5 @@ export const projects: Project[] = [
       "Proyecto encendido de diodo led desde Xamarin con Firebase y Arduino sin ESP",
     tech: ["Firebase", "C#", "Xamain", "Arduino"],
     projectUrl: "https://www.youtube.com/watch?v=whdph6Q_oek",
-  },
-  {
-    title: "AliceQL",
-    imageUrl:
-      "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/aliceQL.png",
-    description: "Cliente gráfico para bases de datos de escritorio.",
-    tech: [
-      "React",
-      "TypeScript",
-      "Rust",
-      "Tauri",
-      "Tailwind CSS",
-      "Zustand",
-      "Monaco Editor",
-      "PostgreSQL",
-      "SQL Server",
-    ],
-    isModal: true,
-    madeWithAI: true,
-    fullDescription:
-      "Estudio de bases de datos de escritorio construido con Rust, Tauri y React, con soporte para PostgreSQL y SQL Server, editor SQL con IntelliSense, diagramas entidad-relación y asistente de consultas con IA.",
-    features: [
-      "Conexiones a PostgreSQL y SQL Server con prueba de conexión y guardado local",
-      "Explorador de esquemas con tablas, vistas, columnas y procedimientos almacenados",
-      "Editor SQL con IntelliSense, pestañas, ejecución parcial y exportación a CSV y JSON",
-      "Diagramas ER interactivos, vistas de datos y asistente de IA con Claude, OpenAI y OmniRoute",
-    ],
-    projectUrl: "https://github.com/leonardoburgosd/aliceql",
-    gallery: [
-      {
-        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/aliceql1.png",
-        title: "Conexiones guardadas",
-        description:
-          "Lista de conexiones a PostgreSQL y SQL Server con opciones para conectar, editar y eliminar",
-      },
-      {
-        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/aliceql2.png",
-        title: "Nueva conexión",
-        description:
-          "Formulario para registrar una conexión con prueba de conexión y detección de la versión del motor",
-      },
-      {
-        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/aliceql3.png",
-        title: "Configuración de IA",
-        description:
-          "Configuración del proveedor, modelo y clave de API para el asistente de consultas",
-      },
-      {
-        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/aliceql4.png",
-        title: "Editor SQL",
-        description:
-          "Pestaña de consulta con resaltado de sintaxis, autocompletado y explorador de esquemas",
-      },
-      {
-        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/aliceql5.png",
-        title: "Ejecución de consultas",
-        description:
-          "Resultados de la consulta en una grilla con filas, tiempo de ejecución y métricas",
-      },
-      {
-        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/aliceql6.png",
-        title: "Resultados lado a lado",
-        description:
-          "Dos consultas ejecutadas en paralelo con paneles de resultados que se pueden acomodar lado a lado",
-      },
-      {
-        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/aliceql7.png",
-        title: "Comparación de resultados",
-        description:
-          "Tablas de resultados de ambas consultas visibles al mismo tiempo para comparar datos",
-      },
-      {
-        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/aliceql8.png",
-        title: "Vista de datos de tabla",
-        description:
-          "Vista completa de una tabla con paginación, tipos de datos y edición de celdas",
-      },
-      {
-        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/aliceql9.png",
-        title: "Estructura de tabla",
-        description:
-          "Vista de campos y columnas con tipos, valores por defecto, nulabilidad y llave primaria",
-      },
-      {
-        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/aliceql10.png",
-        title: "Diagrama ERD",
-        description:
-          "Diagrama entidad-relación interactivo con tablas, campos y relaciones",
-      },
-      {
-        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/aliceql11.png",
-        title: "Relaciones resaltadas",
-        description:
-          "Dos tablas relacionadas resaltadas en el diagrama para visualizar su relación",
-      },
-      {
-        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/aliceql12.png",
-        title: "Consulta con IA",
-        description:
-          "Generación de una consulta SQL a partir de una descripción en lenguaje natural",
-      },
-      {
-        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/aliceql13.png",
-        title: "Barra lateral colapsada",
-        description:
-          "Menú lateral de tablas oculto para ampliar el área de trabajo del editor",
-      },
-    ],
-  },
-  {
-    title: "Visual Code Sharp",
-    imageUrl:
-      "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/VisualCodeSharp.png",
-    description: "IDE ligero para C# y .NET escrito en Rust",
-    tech: ["Rust", "egui", "C#", ".NET", "Roslyn", "tree-sitter"],
-    isModal: true,
-    madeWithAI: true,
-    fullDescription:
-      "IDE ligero para C# y .NET escrito en Rust con egui y potenciado por Roslyn, con explorador de soluciones, IntelliSense, depuración DAP, Git, NuGet y chat con IA.",
-    features: [
-      "IDE ligero para C# y .NET en Rust + egui con IntelliSense, diagnósticos y navegación Roslyn",
-      "Explorador de soluciones, resaltado tree-sitter, buscador y reemplazo en toda la solución",
-      "Compilación, ejecución y publicación .NET, con depuración DAP, puntos de interrupción y Hot Reload",
-      "NuGet con auditoría de vulnerabilidades, Git, chat con IA, temas claro/oscuro y actualizaciones Windows/Linux",
-    ],
-    projectUrl:
-      "https://github.com/leonardoburgosd/VisualCodeSharp/releases/tag/v0.27.0",
-    gallery: [
-      {
-        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/VisualCodeSharp-Inicio.png",
-        title: "Inicio",
-        description:
-          "Ventana de inicio con soluciones recientes y acciones para crear o abrir proyectos",
-      },
-      {
-        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/VisualCodeSharp-Editor.png",
-        title: "Editor",
-        description:
-          "IDE con explorador de soluciones, CodeLens de referencias, auditoría NuGet y diagnóstico de Roslyn",
-      },
-      {
-        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/VisualCodeSharp-IntelliSense.png",
-        title: "IntelliSense",
-        description:
-          "Autocompletado IntelliSense de Roslyn con sugerencias contextuales",
-      },
-      {
-        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/VisualCodeSharp-ChatIA.png",
-        title: "Chat con IA",
-        description:
-          "Chat con IA integrado con contexto, configuración y propuestas de edición",
-      },
-      {
-        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/VisualCodeSharp-Buscar.png",
-        title: "Buscar en la solución",
-        description:
-          "Buscador y reemplazo en toda la solución con resultados agrupados por archivo",
-      },
-      {
-        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/VisualCodeSharp-NuGet.png",
-        title: "NuGet",
-        description:
-          "Administrador de paquetes NuGet con auditoría de vulnerabilidades y actualizaciones",
-      },
-    ],
-  },
-  {
-    title: "HttpMotion",
-    imageUrl:
-      "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/HttpMotion.png",
-    description:
-      "Cliente HTTP de escritorio ligero para probar endpoints",
-    tech: ["Electron", "React", "TypeScript", "Express", "Rush"],
-    isModal: true,
-    madeWithAI: true,
-    fullDescription:
-      "Cliente HTTP de escritorio estilo Postman construido con Electron, React y Express. Usa un proxy local para evitar problemas de CORS y permite guardar colecciones, historial y variables, además de detectar endpoints automáticamente en proyectos locales.",
-    features: [
-      "Cliente HTTP con métodos GET, POST, PUT, PATCH, DELETE, HEAD y OPTIONS, params, headers, body y auth",
-      "Proxy local sin CORS, con colecciones, historial de 50 solicitudes y variables reutilizables",
-      "Detección automática de endpoints y stacks en proyectos C#, TS/JS, Python, Java, Go, PHP, Ruby, Rust y Elixir",
-      "Configuración de IA con Claude, OpenAI y OmniRoute, reporte de fallos en GitHub y actualizaciones con instaladores Windows/Linux",
-    ],
-    projectUrl:
-      "https://github.com/leonardoburgosd/httpmotion/releases/tag/v0.7.4",
-    gallery: [
-      {
-        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/HttpMotion-IA.png",
-        title: "Configuración de IA",
-        description:
-          "Configuración de Claude, OpenAI u OmniRoute con prueba de conexión",
-      },
-      {
-        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/HttpMotion-Endpoints.png",
-        title: "Endpoints detectados",
-        description:
-          "Lista de endpoints extraídos automáticamente de un proyecto backend con 107 rutas",
-      },
-      {
-        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/HttpMotion-Proyectos.png",
-        title: "Proyectos",
-        description:
-          "Vista principal con los proyectos añadidos, su stack detectado y cantidad de endpoints",
-      },
-      {
-        url: "https://s3.us-east-2.amazonaws.com/leonardoburgosd.site/portafolio/HttpMotion-Editor.png",
-        title: "Editor",
-        description:
-          "Petición GET a la API de GitHub con respuesta 200 OK, tiempo y tamaño",
-      },
-    ],
   },
 ];
