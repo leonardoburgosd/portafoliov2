@@ -38,7 +38,7 @@ export const ProjectModal = ({ isOpen, onClose, project }: ProjectModalProps) =>
     const hasGallery = gallery.length > 0;
     const projectUrl = project.projectUrl?.trim();
     const hasProjectUrl = Boolean(projectUrl && projectUrl !== '#');
-    const showProjectLink = Boolean(project.isModal && hasProjectUrl && hasGallery);
+    const showProjectLink = Boolean(project.isModal && hasProjectUrl);
 
     const nextImage = () => {
         if (!hasGallery) return;
